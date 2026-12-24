@@ -1,0 +1,57 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-coal: #1b1b1d;
+  --color-ash: #29292d;
+  --color-smoke: #45444c;
+  --color-lavender: #b3aacf;
+  --color-lime: #c8ff3e;
+  --color-paper: #f5f2e9;
+  --color-coral: #ff9583;
+  --font-sans: ui-rounded, 'SF Pro Rounded', 'Segoe UI Variable Display', system-ui, sans-serif;
+}
+
+body {
+  @apply bg-coal text-paper;
+}
+
+:focus-visible {
+  @apply outline-2 outline-offset-2 outline-lime;
+}
+
+@utility btn-main {
+  @apply flex min-h-14 w-full items-center justify-center gap-2 rounded-2xl bg-lime px-5 text-lg font-bold text-coal transition-transform active:scale-[0.98] disabled:bg-ash disabled:text-lavender;
+}
+
+@utility btn-stop {
+  @apply flex min-h-14 w-full items-center justify-center gap-2 rounded-2xl border-2 border-lime px-5 text-lg font-bold text-lime transition-transform active:scale-[0.98];
+}
+
+@utility btn-small {
+  @apply inline-flex min-h-11 items-center gap-2 rounded-xl bg-smoke px-4 text-sm font-semibold text-paper disabled:opacity-50;
+}
+
+/* A decoded message: the card stamps in, then its words hop up like the tones they came from. */
+@keyframes stamp {
+  0% { transform: scale(0.9) rotate(-1.5deg); opacity: 0; }
+  60% { transform: scale(1.03) rotate(0.5deg); opacity: 1; }
+  100% { transform: none; }
+}
+@keyframes hop {
+  0% { transform: translateY(0.9em); opacity: 0; }
+  60% { transform: translateY(-0.25em); opacity: 1; }
+  100% { transform: none; }
+}
+@utility animate-stamp {
+  animation: stamp 420ms ease-out both;
+}
+@utility animate-hop {
+  animation: hop 380ms ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
