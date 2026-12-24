@@ -8,7 +8,7 @@ Turns out they can, I'm only slighly late. It's  called acoustic data transmissi
 
 beepboopbeep is my small version of it: type a message on one device, and another hears it and turns it back into text. No Wi-Fi or Bluetooth carries the message.
 
-[Try it live](add-link)
+[Try it live](https://beepboopbeep-phi.vercel.app/)
 
 ## Run it locally
 
